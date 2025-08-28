@@ -1,0 +1,36 @@
+<div class="topbar">
+  <button mat-icon-button [matMenuTriggerFor]="mainMenu">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+
+  <!-- Main Menu -->
+  <mat-menu #mainMenu="matMenu">
+    <!-- Profile details with collapsible submenu -->
+    <button mat-menu-item (click)="$event.stopPropagation(); toggleProfile()">
+      <mat-icon>person</mat-icon>
+      <span>Profile details</span>
+      <mat-icon class="arrow" *ngIf="!showProfileSubmenu">expand_more</mat-icon>
+      <mat-icon class="arrow" *ngIf="showProfileSubmenu">expand_less</mat-icon>
+    </button>
+
+    <!-- Submenu items shown BELOW -->
+    <ng-container *ngIf="showProfileSubmenu">
+      <button mat-menu-item class="submenu">Profile Information</button>
+      <button mat-menu-item class="submenu">Password Settings</button>
+      <button mat-menu-item class="submenu">Security Questions</button>
+      <button mat-menu-item class="submenu">Login Details</button>
+    </ng-container>
+
+    <button mat-menu-item>
+      <mat-icon>computer</mat-icon>
+      <span>System Details</span>
+    </button>
+
+    <mat-divider></mat-divider>
+
+    <button mat-menu-item>
+      <mat-icon>exit_to_app</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
+</div>

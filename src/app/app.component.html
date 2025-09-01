@@ -109,7 +109,7 @@
       </div>
 
       <!-- OTP Method -->
-      <div>
+      <div class="full-width">
         <label>OTP Method</label>
         <select formControlName="otpMethod">
           <option>Email</option>
@@ -118,7 +118,7 @@
       </div>
 
       <!-- Current Password -->
-      <div>
+   <div class="full-width">
         <label>Current Password*</label>
         <input type="password" formControlName="currentPassword" />
         <div class="error" *ngIf="profileForm.get('currentPassword')?.touched && profileForm.get('currentPassword')?.hasError('required')">

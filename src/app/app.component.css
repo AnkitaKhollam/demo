@@ -79,3 +79,6 @@ button[type="submit"] {
   font-size: 13px;
   margin-top: 3px;
 }
+.form-grid > .full-width {
+  grid-column: span 2;
+}

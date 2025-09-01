@@ -1,0 +1,12 @@
+{
+  "states": [
+    { "code": "NY", "name": "New York" },
+    { "code": "CA", "name": "California" },
+    { "code": "TX", "name": "Texas" }
+  ],
+  "countries": [
+    { "code": "US", "name": "United States" },
+    { "code": "IN", "name": "India" },
+    { "code": "UK", "name": "United Kingdom" }
+  ]
+}

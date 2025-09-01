@@ -1,29 +1,56 @@
-import { Component } from '@angular/core';
-// import { RouterOutlet } from '@angular/router';
-import { MatMenuModule } from '@angular/material/menu';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatDividerModule } from '@angular/material/divider';
+import { Component,OnInit  } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import {MatExpansionModule} from '@angular/material/expansion';
-import { MatSidenavModule } from '@angular/material/sidenav';
-import { MatListModule } from '@angular/material/list';
-import { MatToolbarModule } from '@angular/material/toolbar';
+import { HttpClientModule } from '@angular/common/http';
+import { LocationService } from './service/location.service';
 
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule,MatListModule, MatToolbarModule,MatSidenavModule,MatMenuModule,MatExpansionModule, MatButtonModule, MatIconModule, MatDividerModule],
-  templateUrl: './app.component.html',
+    templateUrl: './app.component.html',
+  imports: [CommonModule,ReactiveFormsModule,HttpClientModule],
   styleUrl: './app.component.css'
 })
-export class AppComponent {
-showProfileSubmenu = false;
+export class AppComponent implements OnInit {
+    profileForm!: FormGroup; 
+ states: any[] = [];
+  countries: any[] = [];
+   constructor(private fb: FormBuilder, private locationService: LocationService) {}
 
-  toggleProfile() {
-    this.showProfileSubmenu = !this.showProfileSubmenu;
+ngOnInit(): void {
+    this.profileForm = this.fb.group({
+      firstName: ['', Validators.required],
+      lastName: ['', Validators.required],
+      title: [''],
+      email: ['', [Validators.required, Validators.email]],
+      primaryPhone: [''],
+      primaryFax: [''],
+      addressLine1: [''],
+      addressLine2: [''],
+      city: [''],
+      state: [''],
+      zipCode: [''],
+      country: [''],
+      userType: [{ value: '', disabled: true }],
+      userRank: [{ value: '', disabled: true }],
+      otpMethod: ['Email'],
+      currentPassword: ['', Validators.required]
+    });
+
+    // ✅ Load states & countries from JSON
+    this.locationService.getLocations().subscribe(data => {
+      this.states = data.states;
+      this.countries = data.countries;
+    });
   }
 
 
+  
+ onSubmit(): void {
+    if (this.profileForm.valid) {
+      console.log(this.profileForm.value);
+      alert('Form submitted successfully!');
+    }
+  }
  
 }

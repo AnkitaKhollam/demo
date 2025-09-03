@@ -6,12 +6,13 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class LocationService {
-private jsonUrl = 'src\app\test\data';
+private dataUrl = 'assets/data/location.json';
 
   constructor(private http: HttpClient) {}
 
   getLocations(): Observable<any> {
-    return this.http.get<any>(this.jsonUrl);
+    return this.http.get<any>(this.dataUrl);
   }
+
 
 }
